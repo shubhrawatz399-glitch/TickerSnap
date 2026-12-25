@@ -40,12 +40,12 @@ if input_stock:
         data=yf.Ticker(input_stock)
         info=data.info
         if len(info.keys())>0:
-            summary=info['longBusinessSummary']
+            # summary=info['longBusinessSummary']
             website = info['website']
             address = f"Address : {info['phone']}, {info['sector']}, {info['state']}"
             with st.expander("Company Profile"):
                 st.subheader("About Company")
-                st.write(summary)
+                # st.write(summary)
                 st.write("-----")
                 st.write(website)
                 st.write(address)
