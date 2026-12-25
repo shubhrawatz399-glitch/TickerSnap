@@ -39,15 +39,15 @@ if input_stock:
                 st.dataframe(stock_data)
         data=yf.Ticker(input_stock)
         info=data.info
-        # print(info) 
-        summary=info['longBusinessSummary']
-        website = info['website']
-        address = f"Address : {info['phone']}, {info['sector']}, {info['state']}"
-        with st.expander("Company Profile"):
-            st.subheader("About Company")
-            st.write(summary)
-            st.write("-----")
-            st.write(website)
-            st.write(address)
+        if len(info.keys())>0:
+            summary=info['longBusinessSummary']
+            website = info['website']
+            address = f"Address : {info['phone']}, {info['sector']}, {info['state']}"
+            with st.expander("Company Profile"):
+                st.subheader("About Company")
+                st.write(summary)
+                st.write("-----")
+                st.write(website)
+                st.write(address)
     except Exception as e:
         st.error(f"An error occurred: {e}")
